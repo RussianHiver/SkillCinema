@@ -2,14 +2,14 @@ package com.example.skillcinema.presentation
 
 import com.example.skillcinema.data.MovieDataDTO
 
-sealed interface FilmUiState {
+sealed interface FilmUiState<out T> {
 
-    data object Initial : FilmUiState
+    data object Initial : FilmUiState<Nothing>
 
-    data class Loading(val movieId: Int) : FilmUiState
+    data class Loading(val movieId: Int) : FilmUiState<Nothing>
 
-    data class Success(val movie: MovieDataDTO) : FilmUiState
+    data class Success<T>(val movie: T) : FilmUiState<T>
 
-    data class Error(val movieId: Int, val message: String) : FilmUiState
+    data class Error(val movieId: Int, val message: String) : FilmUiState<Nothing>
 
 }
