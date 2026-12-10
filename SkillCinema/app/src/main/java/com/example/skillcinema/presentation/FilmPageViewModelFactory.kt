@@ -6,6 +6,10 @@ import com.example.skillcinema.domain.OneMovieUseCase
 
 class FilmPageViewModelFactory(private val oneMovieUseCase: OneMovieUseCase): ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return FilmPageViewModel(oneMovieUseCase = oneMovieUseCase) as T
+        if (modelClass.isAssignableFrom(FilmPageViewModel::class.java)) {
+            return FilmPageViewModel(oneMovieUseCase = oneMovieUseCase) as T
+        }
+
+        throw IllegalArgumentException("Unknown ViewModel class")
     }
 }
