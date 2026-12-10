@@ -67,7 +67,7 @@ class PresentationModule {
     }
 
     @Provides
-    fun filmPageViewModelFactory(oneMovieUseCase: OneMovieUseCase): FilmPageViewModelFactory {
+    fun provideFilmPageViewModelFactory(oneMovieUseCase: OneMovieUseCase): FilmPageViewModelFactory {
         return FilmPageViewModelFactory(oneMovieUseCase = oneMovieUseCase)
     }
 

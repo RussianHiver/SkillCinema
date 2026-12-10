@@ -2,6 +2,7 @@ package com.example.skillcinema.di
 
 import android.content.Context
 import com.example.skillcinema.presentation.DataViewModelFactory
+import com.example.skillcinema.presentation.FilmPageViewModelFactory
 import com.example.skillcinema.presentation.MainViewModelFactory
 import dagger.BindsInstance
 import dagger.Component
@@ -20,6 +21,8 @@ interface AppComponent {
     fun mainViewModelFactory(): MainViewModelFactory
 
     fun dataViewModelFactory(): DataViewModelFactory
+
+    fun filmViewModelFactory(): FilmPageViewModelFactory
 
 
     @Component.Builder
