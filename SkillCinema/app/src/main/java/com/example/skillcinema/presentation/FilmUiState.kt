@@ -1,7 +1,5 @@
 package com.example.skillcinema.presentation
 
-import com.example.skillcinema.data.MovieDataDTO
-
 sealed interface FilmUiState<out T> {
 
     data object Initial : FilmUiState<Nothing>
