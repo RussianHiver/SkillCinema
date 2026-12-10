@@ -22,7 +22,7 @@ interface AppComponent {
 
     fun dataViewModelFactory(): DataViewModelFactory
 
-    fun filmViewModelFactory(): FilmPageViewModelFactory
+    fun filmPageViewModelFactory(): FilmPageViewModelFactory
 
 
     @Component.Builder

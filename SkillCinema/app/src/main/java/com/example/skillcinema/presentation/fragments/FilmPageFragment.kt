@@ -31,6 +31,7 @@ import com.example.skillcinema.databinding.FragmentFilmPageBinding
 import com.example.skillcinema.entity.CollectionListFilms
 import com.example.skillcinema.entity.FilmEntity
 import com.example.skillcinema.presentation.DataViewModel
+import com.example.skillcinema.presentation.FilmPageViewModel
 import com.example.skillcinema.presentation.MainViewModel
 import com.example.skillcinema.presentation.adapters.AdapterForFilmPage
 import com.example.skillcinema.presentation.adapters.AdapterForGallery
@@ -50,6 +51,10 @@ class FilmPageFragment : Fragment() {
 
     private val dataViewModel: DataViewModel by activityViewModels {
         (activity?.application as App).component.dataViewModelFactory()
+    }
+
+    private val filmPageViewModel: FilmPageViewModel by viewModels {
+        (activity?.application as App).component.filmPageViewModelFactory()
     }
 
     private lateinit var adapterActors: AdapterForFilmPage
