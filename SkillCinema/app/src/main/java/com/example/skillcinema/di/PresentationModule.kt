@@ -13,6 +13,7 @@ import com.example.skillcinema.domain.SimilarMoviesUseCase
 import com.example.skillcinema.domain.DatabaseFilmsUseCase
 import com.example.skillcinema.presentation.DataViewModel
 import com.example.skillcinema.presentation.DataViewModelFactory
+import com.example.skillcinema.presentation.FilmPageViewModelFactory
 import com.example.skillcinema.presentation.MainViewModel
 import com.example.skillcinema.presentation.MainViewModelFactory
 import dagger.Module
@@ -63,6 +64,11 @@ class PresentationModule {
     @Provides
     fun provideDataViewModelFactory(dataViewModel: DataViewModel): DataViewModelFactory {
         return DataViewModelFactory(dataViewModel)
+    }
+
+    @Provides
+    fun filmPageViewModelFactory(oneMovieUseCase: OneMovieUseCase): FilmPageViewModelFactory {
+        return FilmPageViewModelFactory(oneMovieUseCase = oneMovieUseCase)
     }
 
 }
