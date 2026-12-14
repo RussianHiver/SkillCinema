@@ -93,24 +93,7 @@ class MainViewModel(
         return oneMovieUseCase.getOneMovie(id)
     }
 
-    fun loadMovie(movieId: Int) {
-        _filmUiState.value = FilmUiState.Loading(movieId)
 
-        viewModelScope.launch {
-            try {
-                val movie = oneMovieUseCase.getOneMovie(movieId)
-                _filmUiState.value = FilmUiState.Success(movie)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (exception: Exception) {
-                _filmUiState.value =
-                    FilmUiState.Error(
-                        movieId = movieId,
-                        message = exception.message ?: "Не удалось загрузить фильм"
-                    )
-            }
-        }
-    }
 
     suspend fun giveMovieStaffList(id: Int): List<StaffListDTO> {
         return movieStaffUseCase.getMovieStaffList(id = id)

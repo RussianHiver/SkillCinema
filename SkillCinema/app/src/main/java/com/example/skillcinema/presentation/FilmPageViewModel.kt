@@ -1,15 +1,37 @@
 package com.example.skillcinema.presentation
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.skillcinema.data.MovieDataDTO
 import com.example.skillcinema.domain.OneMovieUseCase
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 class FilmPageViewModel (private val oneMovieUseCase: OneMovieUseCase): ViewModel() {
 
     private val _filmUiState = MutableStateFlow<FilmUiState<MovieDataDTO>>(FilmUiState.Initial)
 
     val filmUiState = _filmUiState.asStateFlow()
+
+    fun loadMovie(movieId: Int) {
+        _filmUiState.value = FilmUiState.Loading(movieId)
+
+        viewModelScope.launch {
+            try {
+                val movie = oneMovieUseCase.getOneMovie(movieId)
+                _filmUiState.value = FilmUiState.Success(movie)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (exception: Exception) {
+                _filmUiState.value =
+                    FilmUiState.Error(
+                        movieId = movieId,
+                        message = exception.message ?: "Не удалось загрузить фильм"
+                    )
+            }
+        }
+    }
 
 }
