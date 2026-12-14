@@ -32,6 +32,7 @@ import com.example.skillcinema.entity.CollectionListFilms
 import com.example.skillcinema.entity.FilmEntity
 import com.example.skillcinema.presentation.DataViewModel
 import com.example.skillcinema.presentation.FilmPageViewModel
+import com.example.skillcinema.presentation.FilmUiState
 import com.example.skillcinema.presentation.MainViewModel
 import com.example.skillcinema.presentation.adapters.AdapterForFilmPage
 import com.example.skillcinema.presentation.adapters.AdapterForGallery
@@ -81,6 +82,8 @@ class FilmPageFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        filmPageViewModel.loadMovie(args.kinopoiskID)
+
         binding.headerBackButton.setOnClickListener {
             findNavController().popBackStack()
         }
@@ -90,6 +93,19 @@ class FilmPageFragment : Fragment() {
 
                 viewLifecycleOwner.lifecycleScope.launch {
                     viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+
+                        filmPageViewModel.filmUiState.collect { state ->
+
+                            when (state) {
+                                is FilmUiState.Initial -> Unit
+                                is FilmUiState.Loading -> {}
+                                is FilmUiState.Success<MovieDataDTO> -> {
+                                    movie = state.movie
+                                }
+                                is FilmUiState.Error -> {}
+                            }
+
+                        }
 
                         movie = viewModel.giveOneMovie(args.kinopoiskID)
                         val staff = viewModel.giveMovieStaffList(args.kinopoiskID)
