@@ -146,6 +146,16 @@ class FilmPageFragment : Fragment() {
 
         }
 
+        binding.shareButton.setOnClickListener {
+            val intent = Intent().apply {
+                action = Intent.ACTION_SEND
+                putExtra(Intent.EXTRA_TEXT, movie.webUrl)
+                type = IntentTypes.TEXT_PLANE
+            }
+            val shareIntent = Intent.createChooser(intent, null)
+            startActivity(shareIntent)
+        }
+
         context?.let { context ->
             if (checkForInternet(context)) {
 
@@ -187,17 +197,6 @@ class FilmPageFragment : Fragment() {
                             GalleryImageTypes.STILL.imageType
                         )
                         val similars = viewModel.giveSimilars(args.kinopoiskID)
-
-
-                        binding.shareButton.setOnClickListener {
-                            val intent = Intent().apply {
-                                action = Intent.ACTION_SEND
-                                putExtra(Intent.EXTRA_TEXT, movie.webUrl)
-                                type = IntentTypes.TEXT_PLANE
-                            }
-                            val shareIntent = Intent.createChooser(intent, null)
-                            startActivity(shareIntent)
-                        }
 
                         binding.menuButton.setOnClickListener {
                             dataViewModel.setMovieData(movie)
