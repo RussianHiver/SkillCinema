@@ -144,18 +144,16 @@ class FilmPageFragment : Fragment() {
         }
 
         binding.shareButton.setOnClickListener {
-            when (val state = filmPageViewModel.filmUiState.value) {
-                is FilmUiState.Success -> {
-                    val intent = Intent().apply {
-                        action = Intent.ACTION_SEND
-                        putExtra(Intent.EXTRA_TEXT, state.movie.webUrl)
-                        type = IntentTypes.TEXT_PLANE
-                    }
-                    val shareIntent = Intent.createChooser(intent, null)
-                    startActivity(shareIntent)
-                }
+            val state = filmPageViewModel.filmUiState.value
 
-                else -> Unit
+            if (state is FilmUiState.Success) {
+                val intent = Intent().apply {
+                    action = Intent.ACTION_SEND
+                    putExtra(Intent.EXTRA_TEXT, state.movie.webUrl)
+                    type = IntentTypes.TEXT_PLANE
+                }
+                val shareIntent = Intent.createChooser(intent, null)
+                startActivity(shareIntent)
             }
 
         }
