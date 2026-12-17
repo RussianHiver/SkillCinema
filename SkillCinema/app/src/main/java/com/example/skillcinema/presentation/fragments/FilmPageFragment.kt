@@ -153,9 +153,27 @@ class FilmPageFragment : Fragment() {
                     type = IntentTypes.TEXT_PLANE
                 }
                 val shareIntent = Intent.createChooser(intent, null)
+
                 startActivity(shareIntent)
             }
 
+        }
+
+        binding.menuButton.setOnClickListener {
+
+            val state = filmPageViewModel.filmUiState.value
+
+            if (state is FilmUiState.Success) {
+                dataViewModel.setMovieData(movie)
+                val bottomSheetFragment = BottomSheetFragment()
+                val bundle = Bundle()
+                bundle.putInt(ID, movie.kinopoiskId)
+                bottomSheetFragment.arguments = bundle
+                bottomSheetFragment.show(
+                    parentFragmentManager,
+                    BOTTOM_SHEET_TAG
+                )
+            }
         }
 
         context?.let { context ->
@@ -199,18 +217,6 @@ class FilmPageFragment : Fragment() {
                             GalleryImageTypes.STILL.imageType
                         )
                         val similars = viewModel.giveSimilars(args.kinopoiskID)
-
-                        binding.menuButton.setOnClickListener {
-                            dataViewModel.setMovieData(movie)
-                            val bottomSheetFragment = BottomSheetFragment()
-                            val bundle = Bundle()
-                            bundle.putInt(ID, movie.kinopoiskId)
-                            bottomSheetFragment.arguments = bundle
-                            bottomSheetFragment.show(
-                                parentFragmentManager,
-                                BOTTOM_SHEET_TAG
-                            )
-                        }
 
                         launch {
                             viewModel.allCollection.collect { collect ->
