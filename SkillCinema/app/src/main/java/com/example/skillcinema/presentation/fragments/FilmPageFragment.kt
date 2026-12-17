@@ -94,17 +94,29 @@ class FilmPageFragment : Fragment() {
                 viewLifecycleOwner.lifecycleScope.launch {
                     viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
 
-                        filmPageViewModel.filmUiState.collect { state ->
+                        launch {
+                            filmPageViewModel.filmUiState.collect { state ->
 
-                            when (state) {
-                                is FilmUiState.Initial -> Unit
-                                is FilmUiState.Loading -> {}
-                                is FilmUiState.Success<MovieDataDTO> -> {
-                                    movie = state.movie
+                                when (state) {
+                                    is FilmUiState.Initial -> Unit
+                                    is FilmUiState.Loading -> Unit
+                                    is FilmUiState.Success<MovieDataDTO> -> {
+                                        movie = state.movie
+
+                                        val watched = FilmEntity(
+                                            id = movie.kinopoiskId,
+                                            posterUrl = movie.posterUrl,
+                                            nameRu = movie.nameRu ?: movie.nameEn ?: getString(R.string.unknown),
+                                            genre = movie.genres.first().genre,
+                                            rating = movie.ratingKinopoisk
+                                        )
+
+                                        viewModel.insertFilm(watched)
+                                    }
+                                    is FilmUiState.Error -> Unit
                                 }
-                                is FilmUiState.Error -> {}
-                            }
 
+                            }
                         }
 
                         movie = viewModel.giveOneMovie(args.kinopoiskID)
@@ -115,16 +127,6 @@ class FilmPageFragment : Fragment() {
                             GalleryImageTypes.STILL.imageType
                         )
                         val similars = viewModel.giveSimilars(args.kinopoiskID)
-
-                        val watched = FilmEntity(
-                            id = movie.kinopoiskId,
-                            posterUrl = movie.posterUrl,
-                            nameRu = movie.nameRu ?: movie.nameEn ?: getString(R.string.unknown),
-                            genre = movie.genres.first().genre,
-                            rating = movie.ratingKinopoisk
-                        )
-
-                        viewModel.insertFilm(watched)
 
                         binding.addToFavoritesButton.setOnClickListener {
                             when {

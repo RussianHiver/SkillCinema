@@ -21,7 +21,7 @@ interface MovieTableDAO {
     @Query("SELECT * FROM collection_film WHERE film_id LIKE :filmId AND collection_id LIKE :collectionId")
     fun checkTheFilm(filmId: Int, collectionId: Int): CollectionListFilms
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(table: FilmEntity) // вставлять
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
