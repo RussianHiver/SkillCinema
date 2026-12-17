@@ -88,6 +88,64 @@ class FilmPageFragment : Fragment() {
             findNavController().popBackStack()
         }
 
+        binding.addToFavoritesButton.setOnClickListener {
+            if (binding.addToFavoritesButton.isChecked) {
+                viewModel.insertFilmForCollection(
+                    CollectionListFilms(
+                        1,
+                        args.kinopoiskID
+                    )
+                )
+            }
+            else {
+                viewModel.deleteFilmForCollection(
+                    CollectionListFilms(
+                        1,
+                        args.kinopoiskID
+                    )
+                )
+            }
+        }
+
+        binding.addToMustWatchButton.setOnClickListener {
+            if (binding.addToMustWatchButton.isChecked) {
+                viewModel.insertFilmForCollection(
+                    CollectionListFilms(
+                        2,
+                        args.kinopoiskID
+                    )
+                )
+            }
+            else {
+                viewModel.deleteFilmForCollection(
+                    CollectionListFilms(
+                        2,
+                        args.kinopoiskID
+                    )
+                )
+            }
+        }
+
+        binding.addToWatchedButton.setOnClickListener {
+            if (binding.addToWatchedButton.isChecked) {
+                viewModel.insertFilmForCollection(
+                    CollectionListFilms(
+                        3,
+                        args.kinopoiskID
+                    )
+                )
+            }
+            else {
+                viewModel.deleteFilmForCollection(
+                    CollectionListFilms(
+                        3,
+                        args.kinopoiskID
+                    )
+                )
+            }
+
+        }
+
         context?.let { context ->
             if (checkForInternet(context)) {
 
@@ -130,63 +188,6 @@ class FilmPageFragment : Fragment() {
                         )
                         val similars = viewModel.giveSimilars(args.kinopoiskID)
 
-                        binding.addToFavoritesButton.setOnClickListener {
-                            if (binding.addToFavoritesButton.isChecked) {
-                                viewModel.insertFilmForCollection(
-                                    CollectionListFilms(
-                                        1,
-                                        args.kinopoiskID
-                                    )
-                                )
-                            }
-                            else if (!binding.addToFavoritesButton.isChecked) {
-                                viewModel.deleteFilmForCollection(
-                                    CollectionListFilms(
-                                        1,
-                                        args.kinopoiskID
-                                    )
-                                )
-                            }
-                        }
-
-                        binding.addToMustWatchButton.setOnClickListener {
-                            if (binding.addToMustWatchButton.isChecked) {
-                                viewModel.insertFilmForCollection(
-                                    CollectionListFilms(
-                                        2,
-                                        args.kinopoiskID
-                                    )
-                                )
-                            }
-                            else if (!binding.addToMustWatchButton.isChecked) {
-                                viewModel.deleteFilmForCollection(
-                                    CollectionListFilms(
-                                        2,
-                                        args.kinopoiskID
-                                    )
-                                )
-                            }
-                        }
-
-                        binding.addToWatchedButton.setOnClickListener {
-                            if (binding.addToWatchedButton.isChecked) {
-                                viewModel.insertFilmForCollection(
-                                    CollectionListFilms(
-                                        3,
-                                        args.kinopoiskID
-                                    )
-                                )
-                            }
-                            else if (!binding.addToWatchedButton.isChecked) {
-                                viewModel.deleteFilmForCollection(
-                                    CollectionListFilms(
-                                        3,
-                                        args.kinopoiskID
-                                    )
-                                )
-                            }
-
-                        }
 
                         binding.shareButton.setOnClickListener {
                             val intent = Intent().apply {
