@@ -96,8 +96,7 @@ class FilmPageFragment : Fragment() {
                         args.kinopoiskID
                     )
                 )
-            }
-            else {
+            } else {
                 viewModel.deleteFilmForCollection(
                     CollectionListFilms(
                         1,
@@ -115,8 +114,7 @@ class FilmPageFragment : Fragment() {
                         args.kinopoiskID
                     )
                 )
-            }
-            else {
+            } else {
                 viewModel.deleteFilmForCollection(
                     CollectionListFilms(
                         2,
@@ -134,8 +132,7 @@ class FilmPageFragment : Fragment() {
                         args.kinopoiskID
                     )
                 )
-            }
-            else {
+            } else {
                 viewModel.deleteFilmForCollection(
                     CollectionListFilms(
                         3,
@@ -147,13 +144,20 @@ class FilmPageFragment : Fragment() {
         }
 
         binding.shareButton.setOnClickListener {
-            val intent = Intent().apply {
-                action = Intent.ACTION_SEND
-                putExtra(Intent.EXTRA_TEXT, movie.webUrl)
-                type = IntentTypes.TEXT_PLANE
+            when (val state = filmPageViewModel.filmUiState.value) {
+                is FilmUiState.Success -> {
+                    val intent = Intent().apply {
+                        action = Intent.ACTION_SEND
+                        putExtra(Intent.EXTRA_TEXT, state.movie.webUrl)
+                        type = IntentTypes.TEXT_PLANE
+                    }
+                    val shareIntent = Intent.createChooser(intent, null)
+                    startActivity(shareIntent)
+                }
+
+                else -> Unit
             }
-            val shareIntent = Intent.createChooser(intent, null)
-            startActivity(shareIntent)
+
         }
 
         context?.let { context ->
