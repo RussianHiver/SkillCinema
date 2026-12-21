@@ -227,20 +227,18 @@ class FilmPageFragment : Fragment() {
                                 viewModel.allCollection
                             ) { state, collection ->
                                 if (state is FilmUiState.Success) {
-                                    collection.elementAtOrNull(0)?.films?.forEach {
-                                        binding.addToFavoritesButton.isChecked =
-                                            it.id == movie.kinopoiskId
-                                    }
-                                    collection.elementAtOrNull(1)?.films?.forEach {
-                                        binding.addToMustWatchButton.isChecked =
-                                            it.id == movie.kinopoiskId
-                                    }
-                                    collection.elementAtOrNull(2)?.films?.forEach {
-                                        binding.addToWatchedButton.isChecked =
-                                            it.id == movie.kinopoiskId
-                                    }
+
+                                    binding.addToFavoritesButton.isChecked =
+                                        collection.elementAtOrNull(0)?.films?.any { it.id == state.movie.kinopoiskId } == true
+
+                                    binding.addToMustWatchButton.isChecked =
+                                        collection.elementAtOrNull(1)?.films?.any { it.id == state.movie.kinopoiskId } == true
+
+                                    binding.addToWatchedButton.isChecked =
+                                        collection.elementAtOrNull(2)?.films?.any { it.id == state.movie.kinopoiskId } == true
+
                                 }
-                            }
+                            }.collect {  }
 
                             viewModel.allCollection.collect { collect ->
                                 collect.elementAtOrNull(0)?.films?.forEach {
