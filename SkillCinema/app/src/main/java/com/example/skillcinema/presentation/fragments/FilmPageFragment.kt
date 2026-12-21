@@ -39,6 +39,7 @@ import com.example.skillcinema.presentation.adapters.AdapterForSimilars
 import com.example.skillcinema.presentation.fragments.BottomSheetKeys.BOTTOM_SHEET_TAG
 import com.example.skillcinema.presentation.fragments.BottomSheetKeys.SHEET_ERROR
 import com.example.skillcinema.presentation.fragments.BundleKeys.ID
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 class FilmPageFragment : Fragment() {
@@ -221,6 +222,26 @@ class FilmPageFragment : Fragment() {
                         val similars = viewModel.giveSimilars(args.kinopoiskID)
 
                         launch {
+                            combine(
+                                filmPageViewModel.filmUiState,
+                                viewModel.allCollection
+                            ) { state, collection ->
+                                if (state is FilmUiState.Success) {
+                                    collection.elementAtOrNull(0)?.films?.forEach {
+                                        binding.addToFavoritesButton.isChecked =
+                                            it.id == movie.kinopoiskId
+                                    }
+                                    collection.elementAtOrNull(1)?.films?.forEach {
+                                        binding.addToMustWatchButton.isChecked =
+                                            it.id == movie.kinopoiskId
+                                    }
+                                    collection.elementAtOrNull(2)?.films?.forEach {
+                                        binding.addToWatchedButton.isChecked =
+                                            it.id == movie.kinopoiskId
+                                    }
+                                }
+                            }
+
                             viewModel.allCollection.collect { collect ->
                                 collect.elementAtOrNull(0)?.films?.forEach {
                                     if (it.id == movie.kinopoiskId) {
