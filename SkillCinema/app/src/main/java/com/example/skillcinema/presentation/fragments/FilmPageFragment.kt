@@ -164,10 +164,12 @@ class FilmPageFragment : Fragment() {
             val state = filmPageViewModel.filmUiState.value
 
             if (state is FilmUiState.Success) {
-                dataViewModel.setMovieData(movie)
+                dataViewModel.setMovieData(state.movie)
+
                 val bottomSheetFragment = BottomSheetFragment()
                 val bundle = Bundle()
-                bundle.putInt(ID, movie.kinopoiskId)
+                bundle.putInt(ID, state.movie.kinopoiskId)
+
                 bottomSheetFragment.arguments = bundle
                 bottomSheetFragment.show(
                     parentFragmentManager,

@@ -65,7 +65,6 @@ class BottomSheetFragment : BottomSheetDialogFragment() {
         }
 
         dataViewModel.movieData.observe(viewLifecycleOwner) { movie ->
-            id = movie.kinopoiskId
             binding.recyclerAddCollection.adapter = collectionButtonSheetAdapter
             with(binding) {
                 Glide.with(imageSheet.context).load(movie.posterUrl).into(imageSheet)
