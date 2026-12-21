@@ -39,6 +39,7 @@ import com.example.skillcinema.presentation.adapters.AdapterForSimilars
 import com.example.skillcinema.presentation.fragments.BottomSheetKeys.BOTTOM_SHEET_TAG
 import com.example.skillcinema.presentation.fragments.BottomSheetKeys.SHEET_ERROR
 import com.example.skillcinema.presentation.fragments.BundleKeys.ID
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -238,25 +239,8 @@ class FilmPageFragment : Fragment() {
                                         collection.elementAtOrNull(2)?.films?.any { it.id == state.movie.kinopoiskId } == true
 
                                 }
-                            }.collect {  }
+                            }.collect()
 
-                            viewModel.allCollection.collect { collect ->
-                                collect.elementAtOrNull(0)?.films?.forEach {
-                                    if (it.id == movie.kinopoiskId) {
-                                        binding.addToFavoritesButton.isChecked = true
-                                    }
-                                }
-                                collect.elementAtOrNull(1)?.films?.forEach {
-                                    if (it.id == movie.kinopoiskId) {
-                                        binding.addToMustWatchButton.isChecked = true
-                                    }
-                                }
-                                collect.elementAtOrNull(2)?.films?.forEach {
-                                    if (it.id == movie.kinopoiskId) {
-                                        binding.addToWatchedButton.isChecked = true
-                                    }
-                                }
-                            }
                         }
 
                         if (movie.type == FilmTypeFilter.TV_SERIES.filter) {
