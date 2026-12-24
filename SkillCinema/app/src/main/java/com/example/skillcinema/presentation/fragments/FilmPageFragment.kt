@@ -205,6 +205,9 @@ class FilmPageFragment : Fragment() {
                                         )
 
                                         viewModel.insertFilm(watched)
+
+                                        binding.seasonsAndEpisodesTitleAndAllButton.isVisible =
+                                            movie.type == FilmTypeFilter.TV_SERIES.filter
                                     }
 
                                     is FilmUiState.Error -> Unit
@@ -244,11 +247,12 @@ class FilmPageFragment : Fragment() {
                         }
 
                         if (movie.type == FilmTypeFilter.TV_SERIES.filter) {
-                            binding.seasonsAndEpisodesTitleAndAllButton.isVisible = true
+
                             val numberOfSeasons =
                                 viewModel.getSeasonsAndEpisodes(args.kinopoiskID).total
                             var numberOfEpisodes = 0
                             viewModel.getSeasonsAndEpisodes(args.kinopoiskID).items.forEach { numberOfEpisodes += it.episodes.count() }
+
                             binding.amountOfSeasonsAndEpisodes.text =
                                 getSeasonsAndEpisodesCountString(
                                     seasons = numberOfSeasons,

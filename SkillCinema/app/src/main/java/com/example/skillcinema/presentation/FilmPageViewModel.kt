@@ -4,12 +4,16 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.skillcinema.data.MovieDataDTO
 import com.example.skillcinema.domain.OneMovieUseCase
+import com.example.skillcinema.domain.SeasonsAndEpisodesUseCase
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-class FilmPageViewModel (private val oneMovieUseCase: OneMovieUseCase): ViewModel() {
+class FilmPageViewModel(
+    private val oneMovieUseCase: OneMovieUseCase,
+    private val seasonsAndEpisodesUseCase: SeasonsAndEpisodesUseCase
+) : ViewModel() {
 
     private val _filmUiState = MutableStateFlow<FilmUiState<MovieDataDTO>>(FilmUiState.Initial)
 
